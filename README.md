@@ -10,10 +10,10 @@ Across a frozen 582-clip, 8-split Singapore ASR benchmark (IMDA NSC Parts 1–4,
 
 <p align="center">
   <img src="assets/01_sg_asr_leaderboard.png" width="49%" alt="Singapore ASR 8-Split Benchmark" />
-  <img src="assets/02_split_breakdown.png" width="49%" alt="Capability Breakdown: 2B SG vs 10B MERaLiON" />
+  <img src="assets/02_singlish_multilingual.png" width="49%" alt="Singlish & Code-Switching: Unlocking Malay and Tamil" />
 </p>
 <p align="center">
-  <img src="assets/03_paired_bootstrap_ci.png" width="49%" alt="Paired Bootstrap Gains (95% CI)" />
+  <img src="assets/03_singlish_fluency_examples.png" width="49%" alt="Singlish Fluency: Particles, Entities & Real Transcripts" />
   <img src="assets/04_pareto_frontier.png" width="49%" alt="Pareto Frontier: Accuracy vs Model Size" />
 </p>
 
