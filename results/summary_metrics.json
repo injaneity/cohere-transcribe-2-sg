@@ -1,0 +1,117 @@
+{
+  "benchmark": "sg-asr-582",
+  "clips": 582,
+  "splits": [
+    "sg_read_phonetic",
+    "sg_local_entities",
+    "sg_conversational",
+    "sg_code_switching",
+    "sg_noisy_5db",
+    "seame_sg_cs",
+    "sg_real_media",
+    "edacc_anchor"
+  ],
+  "promoted_models": {
+    "cohere-transcribe-2.0-sg": {
+      "hf_repo": "injaneity/cohere-transcribe-2.0-sg",
+      "base_model": "CohereLabs/cohere-transcribe-2.0",
+      "params": "2B",
+      "license": "apache-2.0",
+      "weights_sha256": "3da32a9649e82da80e241f1af9e0438da880e18bcd8991222b2a00802548ea1d",
+      "standalone": {
+        "all8_verbatim": 16.42,
+        "all8_hybrid": 15.61,
+        "nsc4": 12.88,
+        "clean4_media": 12.05,
+        "edacc": 15.00,
+        "hallucination_pct": 0.17,
+        "splits": {
+          "sg_read_phonetic": 4.27,
+          "sg_local_entities": 7.71,
+          "sg_conversational": 17.64,
+          "sg_code_switching": 21.91,
+          "sg_noisy_5db": 8.08,
+          "seame_sg_cs": 25.41,
+          "sg_real_media": 31.31,
+          "edacc_anchor": 15.00
+        },
+        "subgroups": {
+          "pt4_mandarin": 15.19,
+          "pt4_malay_hokkien_proxy": 23.91,
+          "pt4_tamil": 35.31,
+          "seame_lt_4s": 20.09,
+          "seame_4_10s": 24.78,
+          "seame_ge_10s": 27.16,
+          "clean_broadcast_street": 9.98,
+          "clean_podcast": 17.83,
+          "clean_podcast_interview": 15.59,
+          "clean_talk_singlish": 4.79
+        }
+      },
+      "with_method_a_gazetteer": {
+        "all8_verbatim": 16.37,
+        "all8_hybrid": 15.56,
+        "nsc4": 12.78,
+        "clean4_media": 12.05,
+        "edacc": 15.07,
+        "hallucination_pct": 0.17,
+        "sg_local_entities": 7.35,
+        "pt4_tamil": 34.82
+      },
+      "paired_bootstrap_95ci_pp_standalone": {
+        "vs_cohere_2b_base_all8": [-8.26, -5.88],
+        "vs_qwen3_asr_1_7b_all8": [-7.43, -5.15],
+        "vs_stage2_lora_all8": [-2.23, -1.09],
+        "vs_meralion_10b_clean4": [-6.20, -3.47],
+        "vs_meralion_10b_edacc": [-7.18, -1.69],
+        "vs_meralion_10b_pt3": [-2.36, -0.06],
+        "vs_meralion_10b_all8_hybrid": [-1.48, -0.12],
+        "vs_meralion_10b_all8_verbatim": [-0.99, 0.37]
+      }
+    },
+    "cohere-transcribe-2.0-nano-sg": {
+      "hf_repo": "injaneity/cohere-transcribe-2.0-nano-sg",
+      "base_model": "CohereLabs/cohere-transcribe-2.0-nano",
+      "params": "450M",
+      "license": "apache-2.0",
+      "weights_sha256": "06ad75a8989f97e4a4bc5b5062eae905cada1fbb32bd221b6f7054f50e57a196",
+      "standalone": {
+        "all8_verbatim": 18.91,
+        "all8_hybrid": 18.01,
+        "nsc4": 15.92,
+        "clean4_media": 12.74,
+        "edacc": 15.52,
+        "hallucination_pct": 0.34,
+        "splits": {
+          "sg_read_phonetic": 5.69,
+          "sg_local_entities": 12.81,
+          "sg_conversational": 19.73,
+          "sg_code_switching": 25.44,
+          "sg_noisy_5db": 10.41,
+          "seame_sg_cs": 28.91,
+          "sg_real_media": 32.74,
+          "edacc_anchor": 15.52
+        },
+        "subgroups": {
+          "pt4_mandarin": 19.24,
+          "pt4_malay_hokkien_proxy": 26.42,
+          "pt4_tamil": 41.42,
+          "seame_lt_4s": 24.20
+        }
+      },
+      "with_method_a_gazetteer": {
+        "all8_verbatim": 18.84,
+        "all8_hybrid": 17.95,
+        "nsc4": 15.64,
+        "sg_local_entities": 11.63
+      }
+    }
+  },
+  "baselines": {
+    "meralion-2-10b-asr": {"all8_verbatim": 16.73, "all8_hybrid": 16.43, "nsc4": 12.61, "clean4_media": 16.88, "edacc": 19.67, "hallucination_pct": 0.52},
+    "qwen3-asr-1.7b": {"all8_verbatim": 22.70, "nsc4": 21.48, "clean4_media": 15.12, "edacc": 15.90, "hallucination_pct": 0.52},
+    "cohere-2.0-base": {"all8_verbatim": 23.46, "nsc4": 23.10, "clean4_media": 11.46, "edacc": 15.30, "hallucination_pct": 0.69},
+    "cohere-2.0-nano-base": {"all8_verbatim": 32.70, "nsc4": 26.31, "edacc": 14.92, "hallucination_pct": 1.55},
+    "whisper-large-v3-turbo": {"all8_verbatim": 46.88, "nsc4": 43.20, "clean4_media": 13.82, "edacc": 21.93, "hallucination_pct": 1.89}
+  }
+}

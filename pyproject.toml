@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cohere-transcribe-sg"
+version = "0.1.0"
+description = "Singaporean English, Singlish & code-switching fine-tunes of Cohere Transcribe 2.0 (2B & 450M Nano) with blind 3-beam decoding and optional SG entity lexicon reranking."
+readme = "README.md"
+license = { text = "Apache-2.0" }
+requires-python = ">=3.10"
+dependencies = [
+    "torch>=2.4",
+    "transformers>=5.0.0.dev0",
+    "huggingface_hub>=0.25",
+    "soundfile>=0.12",
+    "librosa>=0.10",
+    "numpy>=1.26",
+    "rapidfuzz>=3.0",
+]
+
+[project.optional-dependencies]
+eval = [
+    "jiwer>=3.0",
+    "datasets>=3.0",
+    "sentence-transformers>=3.0",
+    "modal>=1.0",
+]
+
+[project.scripts]
+cohere-transcribe-sg = "cohere_transcribe_sg.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["cohere_transcribe_sg*"]
